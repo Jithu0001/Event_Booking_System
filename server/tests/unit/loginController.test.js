@@ -1,6 +1,6 @@
 
 const authService = require("../../src/services/authService");
-const loginController = require("../../src/controllers/authController");
+const {login} = require("../../src/controllers/authController");
 
 jest.mock("../../src/services/authService");
 
@@ -36,7 +36,7 @@ describe("Auth Controller - Login", () => {
 
     authService.loginUser.mockResolvedValue(loginResult);
 
-    await loginController.login(req, res, next);
+    await login(req, res, next);
 
     expect(authService.loginUser).toHaveBeenCalledWith(req.body);
 
@@ -56,7 +56,7 @@ describe("Auth Controller - Login", () => {
 
     authService.loginUser.mockRejectedValue(error);
 
-    await loginController.login(req, res, next);
+    await login(req, res, next);
 
     expect(next).toHaveBeenCalledWith(error);
     expect(res.status).not.toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe("Auth Controller - Login", () => {
 
     authService.loginUser.mockRejectedValue(error);
 
-    await loginController.login(req, res, next);
+    await login(req, res, next);
 
     expect(next).toHaveBeenCalledWith(error);
   });
