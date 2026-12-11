@@ -1,4 +1,4 @@
-const { validateRegistration } = require("../../src/validators/authValidator");
+const { validateRegistration, validateLogin } = require("../../src/validators/authValidator");
 
 describe("Registration Validation", () => {
   const validUser = {
@@ -60,4 +60,97 @@ describe("Registration Validation", () => {
     });
     expect(result.error).toBeDefined();
   });
+});
+
+describe("Login Validation", () => {
+
+  it("should accept valid login data", () => {
+    const input = {
+      email: "john@example.com",
+      password: "password123"
+    };
+
+    const { error, value } = validateLogin(input);
+
+    expect(error).toBeUndefined();
+    expect(value).toEqual(input);
+  });
+
+  it("should reject missing email", () => {
+    const input = {
+      password: "password123"
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should reject invalid email", () => {
+    const input = {
+      email: "invalid-email",
+      password: "password123"
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should reject missing password", () => {
+    const input = {
+      email: "john@example.com"
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should reject empty password", () => {
+    const input = {
+      email: "john@example.com",
+      password: ""
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should reject non-string password", () => {
+    const input = {
+      email: "john@example.com",
+      password: 12345678
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should reject unexpected fields", () => {
+    const input = {
+      email: "john@example.com",
+      password: "password123",
+      role: "admin"
+    };
+
+    const { error } = validateLogin(input);
+
+    expect(error).toBeDefined();
+  });
+
+  it("should trim and lowercase email", () => {
+    const input = {
+      email: "  JOHN@EXAMPLE.COM  ",
+      password: "password123"
+    };
+
+    const { error, value } = validateLogin(input);
+
+    expect(error).toBeUndefined();
+    expect(value.email).toBe("john@example.com");
+  });
+
 });
