@@ -32,7 +32,7 @@ const loginUser = async (userData)=>{
     if(!ok){
         throw Error("Invalid email or password");
     }
-    const token = generateToken(userData);
+    const token = generateToken(user);
     const userObject = user.toObject();
     delete userObject.password;
     return {
