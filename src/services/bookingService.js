@@ -71,7 +71,22 @@ const createBooking = async (userId, eventId, quantity) => {
     await session.endSession();
   }
 };
+const getMyBookings = async(userId) =>{
+    if(!userId) throw new Error("UserId not specified")
+    const bookings = await find(userId);
+    return bookings;
+
+}
+const getBookingById = async(id, userId) =>{
+    if(!userId) throw new Error("Booking Id not specified")
+    const booking = await findOne({id, userId});
+    if(!booking) throw new Error("No booking found")
+    return booking;
+
+}
 
 module.exports = {
   createBooking,
+  getMyBookings,
+  getBookingById
 };
