@@ -7,7 +7,10 @@ const { seedAdmin } = require("../../src/seed/adminSeeder");
 
 jest.mock("mongoose");
 jest.mock("bcryptjs");
-jest.mock("../../src/models/User");
+jest.mock("../../src/models/User", () => ({
+  findOne: jest.fn(),
+  create: jest.fn(),
+}));
 jest.mock("../../src/config/database");
 
 describe("Admin Seeder", () => {
