@@ -3,7 +3,8 @@ const app = express();
 const authRoutes = require("./routes/authRoutes");
 const authenticate = require("./middleware/authenticate");
 const authorize = require('./middleware/authorize')
-const errorHandler = require('./middleware/errorHandler')
+const errorHandler = require('./middleware/errorHandler');
+const eventRoutes = require('./routes/eventRoutes')
 app.use(express.json());
 
 
@@ -33,6 +34,9 @@ app.get("/api/test/shared",authenticate, authorize("admin", "user"), (req, res) 
     status: "success",
     user: req.user,
   });
+
 });
+  app.use("/api/events", eventRoutes);
+
 app.use(errorHandler);
 module.exports = app;
