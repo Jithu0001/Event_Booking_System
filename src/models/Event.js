@@ -13,6 +13,8 @@ const EventSchema = new mongoose.Schema({
         type:String,
         required:true,
         unique:true,
+        trim:true,
+        uppercase:true
     },
     date:{
         type:Date,
@@ -51,5 +53,5 @@ const EventSchema = new mongoose.Schema({
     }
 }, {timestamps:true});
 
-const Event = mongoose.model('User', EventSchema);
+const Event = mongoose.model('Event', EventSchema);
 module.exports = Event;
