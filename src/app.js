@@ -4,7 +4,8 @@ const authRoutes = require("./routes/authRoutes");
 const authenticate = require("./middleware/authenticate");
 const authorize = require('./middleware/authorize')
 const errorHandler = require('./middleware/errorHandler');
-const eventRoutes = require('./routes/eventRoutes')
+const eventRoutes = require('./routes/eventRoutes');
+const bookingRoutes = require("./routes/bookingRoutes");
 app.use(express.json());
 
 
@@ -37,6 +38,6 @@ app.get("/api/test/shared",authenticate, authorize("admin", "user"), (req, res) 
 
 });
   app.use("/api/events", eventRoutes);
-
+  app.use("/api/bookings", bookingRoutes);
 app.use(errorHandler);
 module.exports = app;
