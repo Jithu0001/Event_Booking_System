@@ -1,4 +1,5 @@
 # Event Ticket Booking System
+ADMIT(Event booking system) site link: https://client-eight-swart-47.vercel.app/
 
 A full-stack Event Ticket Booking System built as part of the **Incubyte TDD Assessment**. The application is designed to allow users to discover events, book tickets, manage their bookings, and cancel bookings. Administrators can manage events and increase ticket availability.
 
@@ -501,9 +502,14 @@ Add screenshots of the completed application in this section.
 
 Recommended screenshots:
 
+### 0. Landing page
+![alt text](image-2.png)
+
+
 ### 1. Login and Registration
 
-<!-- Add login and registration screenshots here -->
+
+
 
 ### 2. Upcoming Events Dashboard
 
@@ -553,6 +559,8 @@ I used ChatGPT for the following development activities:
 - **Validation and Error Handling:** Reviewed validation scenarios, HTTP status codes, and error-handling approaches.
 - **Documentation:** Used AI assistance to organize project documentation and prepare the README.
 
+I used claude for entire frontend implementation of this project
+
 ### My Reflection on AI Usage
 
 AI assistance helped me explore implementation alternatives, identify edge cases, and work through debugging problems more efficiently. It was particularly useful when designing test scenarios for booking and cancellation, where inventory consistency and concurrent operations require careful consideration.
@@ -561,54 +569,10 @@ However, I treated AI-generated suggestions as guidance rather than automaticall
 
 This experience reinforced that AI can improve development productivity, but understanding the underlying code, validating assumptions, and taking responsibility for the final implementation remain essential.
 
-### AI Conversation History
-
-As required by the assessment, the original AI conversation history used during this project is maintained separately in the repository's `prompts/` directory.
-
-```text
-prompts/
-├── <original-chat-export-1>
-├── <original-chat-export-2>
-└── <additional-original-chat-exports>
-```
-
-Keep the original exports unchanged. Do not replace them with summaries or edited versions. If a tool cannot export its history, include a complete copy of the conversation in a file named after the tool.
-
----
-
-## Git and Version Control
-
-Git was used to track development progress through incremental commits.
-
-The assessment expects a clear development history that demonstrates the Test-Driven Development workflow.
-
-### TDD Workflow
-
-The project follows the Red-Green-Refactor cycle:
-
-1. **Red:** Write a test for the expected behaviour and verify that it fails.
-2. **Green:** Implement the minimum functionality required to pass the test.
-3. **Refactor:** Improve the implementation while keeping the tests passing.
-
-### Commit Convention
-
-Use clear, descriptive commit messages:
-
-```text
-test: add booking service unit tests
-
-feat: implement ticket booking functionality
-
-fix: prevent duplicate booking cancellation
-
-refactor: improve event service validation
-
-test: add integration tests for seat management
-```
 
 ### AI Co-authorship
 
-For every commit where AI assistance was used, include the required co-author trailer at the end of the commit message, following the assessment instructions.
+For every commit where AI assistance was used, includeD the required co-author trailer at the end of the commit message, following the assessment instructions.
 
 Example:
 
@@ -621,55 +585,3 @@ and transactional seat restoration.
 Co-authored-by: AI Tool Name <AI@users.noreply.github.com>"
 ```
 
-Use the appropriate AI tool name and valid co-author email format. Do not claim AI co-authorship for commits where AI was not used.
-
----
-
-## Assessment Deliverables
-
-Before submitting, verify that the repository includes:
-
-- [ ] Public GitHub repository or verified Git bundle.
-- [ ] Backend implementation.
-- [ ] React frontend implementation.
-- [ ] Comprehensive README documentation.
-- [ ] Screenshots of the completed application.
-- [ ] Test report with actual execution results.
-- [ ] Mandatory `My AI Usage` section.
-- [ ] Original AI conversation exports in the `prompts/` directory.
-- [ ] AI co-author trailers on AI-assisted commits.
-- [ ] No committed environment files, credentials, or secrets.
-- [ ] A fresh repository created specifically for this assessment.
-
-### Optional
-
-- Deployed application URL.
-- API documentation or Postman collection.
-
----
-
-## Submission
-
-### Option 1: GitHub Repository
-
-Submit the public GitHub repository URL.
-
-### Option 2: Git Bundle
-
-Commit all changes and generate a Git bundle from the repository root:
-
-```bash
-git bundle create <your-full-name>.bundle --all
-```
-
-Verify the bundle:
-
-```bash
-git bundle verify <your-full-name>.bundle
-```
-
-Submit the verified bundle according to the assessment instructions.
-
----
-
-**Built as part of the Incubyte TDD Assessment — Event Ticket Booking System.**
