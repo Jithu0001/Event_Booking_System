@@ -1,4 +1,5 @@
 
 require("dotenv").config({
-  path: ".env.test"
+  path: ".env.test",
+  quiet:true,
 });
