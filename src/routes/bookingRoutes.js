@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -14,9 +13,9 @@ const {
   createBookingController,
   getMyBookingsController,
   getBookingByIdController,
+  cancelBookingController,
 } = require("../controllers/bookingController");
 
-// Create a booking
 router.post(
   "/",
   authenticate,
@@ -24,19 +23,24 @@ router.post(
   createBookingController
 );
 
-// Get logged-in user's bookings
 router.get(
   "/my-bookings",
   authenticate,
   getMyBookingsController
 );
 
-// Get a particular booking
 router.get(
   "/:id",
   authenticate,
   validateBookingId,
   getBookingByIdController
+);
+
+router.post(
+  "/:id/cancel",
+  authenticate,
+  validateBookingId,
+  cancelBookingController
 );
 
 module.exports = router;

@@ -1,82 +1,105 @@
-
 const Event = require("../models/Event");
 
 const createEvent = async (eventData, adminId) => {
-    const { eventCode } = eventData;
+  const { eventCode } = eventData;
 
-    const existing = await Event.findOne({ eventCode });
+  const existing = await Event.findOne({ eventCode });
 
-    if (existing) {
-        throw Error("Event already exists");
-    }
+  if (existing) {
+    throw new Error("Event already exists");
+  }
 
-    const event = await Event.create({
-        ...eventData,
-        createdBy: adminId
-    });
-
-    return event;
+  return Event.create({
+    ...eventData,
+    createdBy: adminId,
+  });
 };
 
 const getAllEvents = async () => {
-    const events = await Event.find();
-    return events;
+  return Event.find();
 };
 
 const getEventById = async (id) => {
-    const event = await Event.findById(id);
+  const event = await Event.findById(id);
 
-    if (!event) {
-        throw Error("Event doesn't exist!");
-    }
+  if (!event) {
+    throw new Error("Event doesn't exist!");
+  }
 
-    return event;
+  return event;
 };
 
 const updateEvent = async (id, eventData) => {
-    const existingEvent = await Event.findById(id);
+  const existingEvent = await Event.findById(id);
 
-    if (!existingEvent) {
-        throw Error("Event doesn't exist!");
+  if (!existingEvent) {
+    throw new Error("Event doesn't exist!");
+  }
+
+  const updatedData = {
+    ...existingEvent.toObject(),
+    ...eventData,
+  };
+
+  if (updatedData.availableSeats > updatedData.totalSeats) {
+    throw new Error("Available seats cannot exceed total seats.");
+  }
+
+  return Event.findByIdAndUpdate(
+    id,
+    { $set: eventData },
+    {
+      new: true,
+      runValidators: true,
     }
-
-    const updatedData = {
-        ...existingEvent.toObject(),
-        ...eventData
-    };
-
-    if (updatedData.availableSeats > updatedData.totalSeats) {
-        throw Error("Available seats cannot exceed total seats.");
-    }
-
-    const event = await Event.findByIdAndUpdate(
-        id,
-        {
-            $set: eventData
-        },
-        {
-            new: true,
-            runValidators: true
-        }
-    );
-
-    return event;
+  );
 };
 
 const deleteEvent = async (id) => {
-    const event = await Event.findByIdAndDelete(id);
+  const event = await Event.findByIdAndDelete(id);
 
-    if (!event) {
-        throw Error("Event doesn't exist!");
+  if (!event) {
+    throw new Error("Event doesn't exist!");
+  }
+
+  return event;
+};
+
+const addSeats = async (eventId, seats) => {
+  if (!Number.isInteger(seats) || seats < 1) {
+    throw new Error(
+      Number.isInteger(seats)
+        ? "Seats must be at least 1"
+        : "Seats must be an integer"
+    );
+  }
+
+  const event = await Event.findByIdAndUpdate(
+    eventId,
+    {
+      $inc: {
+        totalSeats: seats,
+        availableSeats: seats,
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
     }
+  );
 
-    return event;
+  if (!event) {
+    throw new Error("Event doesn't exist!");
+  }
+
+  return event;
 };
 
 module.exports = {
-    createEvent,
-    getAllEvents,
-    getEventById,
-    updateEvent,
-    deleteEvent
+  createEvent,
+  getAllEvents,
+  getEventById,
+  updateEvent,
+  deleteEvent,
+  addSeats,
 };

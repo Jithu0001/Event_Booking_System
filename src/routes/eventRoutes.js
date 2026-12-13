@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -8,6 +7,7 @@ const {
   getEventByIdController,
   updateEventController,
   deleteEventController,
+  addSeatsController,
 } = require("../controllers/eventController");
 
 const authenticate = require("../middleware/authenticate");
@@ -20,7 +20,10 @@ const {
   validateUpdateEventSchema,
 } = require("../validators/eventValidator");
 
-// Create event - Admin only
+const {
+  addSeatsSchema,
+} = require("../validators/seatValidator");
+
 router.post(
   "/",
   authenticate,
@@ -29,7 +32,6 @@ router.post(
   createEventController
 );
 
-// Get all events - Authenticated users
 router.get(
   "/",
   authenticate,
@@ -37,7 +39,6 @@ router.get(
   getAllEventsController
 );
 
-// Get event by ID - Authenticated users
 router.get(
   "/:id",
   authenticate,
@@ -46,7 +47,6 @@ router.get(
   getEventByIdController
 );
 
-// Update event - Admin only
 router.patch(
   "/:id",
   authenticate,
@@ -56,13 +56,21 @@ router.patch(
   updateEventController
 );
 
-// Delete event - Admin only
 router.delete(
   "/:id",
   authenticate,
   authorize("admin"),
   validateEventId,
   deleteEventController
+);
+
+router.post(
+  "/:id/add-seats",
+  authenticate,
+  authorize("admin"),
+  validateEventId,
+  validateRequest(addSeatsSchema),
+  addSeatsController
 );
 
 module.exports = router;
