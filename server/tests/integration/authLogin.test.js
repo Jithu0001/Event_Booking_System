@@ -41,9 +41,6 @@ describe("Auth API - Login Integration Tests", () => {
       email: testEmail,
       password,
     });
-    console.log("Login response:", response.body);
-    console.log("JWT_SECRET exists:", Boolean(process.env.JWT_SECRET));
-    console.log("JWT_EXPIRES_IN:", process.env.JWT_EXPIRES_IN);
     expect(response.status).toBe(200);
 
     expect(response.body).toMatchObject({

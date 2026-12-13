@@ -1,0 +1,104 @@
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #172044;
+  --color-ink-soft: #3a4470;
+  --color-ink-mute: #5d6791;
+  --color-canvas: #e8ebf4;
+  --color-paper: #ffffff;
+  --color-line: #d3d8e8;
+  --color-line-strong: #b6bdd6;
+  --color-ultra: #2c35e3;
+  --color-ultra-deep: #2229b8;
+  --color-ultra-wash: #e9eafc;
+  --color-admit: #ffce3a;
+  --color-admit-wash: #fff4cc;
+  --color-go: #12805c;
+  --color-go-wash: #dcf3ea;
+  --color-stop: #c92a4b;
+  --color-stop-wash: #fbe3e8;
+  --color-wait: #8a5a00;
+  --color-wait-wash: #fff0c2;
+
+  --radius-ticket: 1.25rem;
+  --radius-panel: 0.75rem;
+  --radius-control: 0.5rem;
+
+  --animate-pop: pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-fade: fade 140ms ease-out;
+  --animate-rise: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-print: print 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+  @keyframes print { from { opacity: 0; transform: translateY(-24px) scaleY(0.92); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; line-height: 1.15; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--color-ultra); outline-offset: 2px; border-radius: 4px; }
+  button, a, input, select, textarea { font: inherit; }
+  button:not(:disabled), [role="button"], select:not(:disabled) { cursor: pointer; }
+  ::selection { background: var(--color-admit); color: var(--color-ink); }
+}
+
+@layer components {
+  /* The ticket: a body and a stub joined by a perforated tear line. Half-circle
+     notches are cut where the tear meets the edges. They hang off the stub so they
+     stay aligned whatever its height. On narrow screens the stub moves below. */
+  .ticket {
+    --notch: 11px;
+    --stub: 10.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stub);
+    background: var(--color-paper);
+    border-radius: var(--radius-ticket);
+    border: 1px solid var(--color-line);
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+  .ticket:hover { transform: translateY(-2px); border-color: var(--color-line-strong); }
+  .ticket-stub { position: relative; border-left: 2px dashed var(--color-line-strong); }
+  .ticket-stub::before, .ticket-stub::after {
+    content: ""; position: absolute; z-index: 1;
+    width: calc(var(--notch) * 2); height: calc(var(--notch) * 2);
+    border-radius: 999px; background: var(--notch-bg, var(--color-canvas)); border: 1px solid var(--notch-border, var(--color-line));
+    left: calc(var(--notch) * -1 - 1px);
+  }
+  .ticket-stub::before { top: calc(var(--notch) * -1 - 1px); clip-path: inset(50% 0 0 0); }
+  .ticket-stub::after { bottom: calc(var(--notch) * -1 - 1px); clip-path: inset(0 0 50% 0); }
+  @media (max-width: 639px) {
+    .ticket { grid-template-columns: 1fr; }
+    .ticket-stub { border-left: 0; border-top: 2px dashed var(--color-line-strong); }
+    .ticket-stub::before, .ticket-stub::after { top: calc(var(--notch) * -1 - 1px); bottom: auto; }
+    .ticket-stub::before { left: calc(var(--notch) * -1 - 1px); right: auto; clip-path: inset(0 0 0 50%); }
+    .ticket-stub::after { left: auto; right: calc(var(--notch) * -1 - 1px); clip-path: inset(0 50% 0 0); }
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #dfe3f0 25%, #eef0f8 50%, #dfe3f0 75%);
+    background-size: 200% 100%; animation: var(--animate-shimmer); border-radius: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
