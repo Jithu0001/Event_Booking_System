@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 ADMIT(Event booking system) site link: https://client-eight-swart-47.vercel.app/
-
+NOTE: Backend is deployed in Render free trail, so it may takes 50-60 seconds to respond for first request due to cooldown period, if it isn't woke up just go to this: https://event-booking-system-yh9t.onrender.com/
 A full-stack Event Ticket Booking System built as part of the **Incubyte TDD Assessment**. The application is designed to allow users to discover events, book tickets, manage their bookings, and cancel bookings. Administrators can manage events and increase ticket availability.
 
 The project focuses on RESTful API development, database management, authentication, business-rule enforcement, automated testing, and Test-Driven Development (TDD).
@@ -502,40 +502,48 @@ Add screenshots of the completed application in this section.
 
 Recommended screenshots:
 
-### 0. Landing page
+### 1. Landing page
 ![alt text](image-2.png)
 
 
-### 1. Login and Registration
+### 2. Login and Registration
+
+![alt text](image-3.png)
 
 
+![alt text](image-4.png)
 
+### 3. Upcoming Events Dashboard  & Event Search and Filtering
 
-### 2. Upcoming Events Dashboard
-
-<!-- Add events dashboard screenshot here -->
-
-### 3. Event Search and Filtering
-
-<!-- Add event search screenshot here -->
+![alt text](image-5.png)
 
 ### 4. Ticket Booking
 
-<!-- Add booking screenshot here -->
+![alt text](image-6.png)
 
 ### 5. My Bookings
 
-<!-- Add my bookings screenshot here -->
+![alt text](image-7.png)
 
 ### 6. Admin Dashboard
 
-<!-- Add admin dashboard screenshot here -->
+![alt text](image-8.png)
 
-### 7. Event and Seat Management
+### 7. Event and Seat Management(admin)
 
-<!-- Add event management screenshot here -->
+![alt text](image-9.png)
 
----
+### 8. Create Event(admin)
+
+![alt text](image-10.png)
+
+### 9. Analytics(admin)
+
+![alt text](image-11.png)
+
+### 10. Add Seats(admin)
+
+![alt text](image-12.png)
 
 ## My AI Usage
 
