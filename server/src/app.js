@@ -8,6 +8,19 @@ const eventRoutes = require('./routes/eventRoutes');
 const bookingRoutes = require("./routes/bookingRoutes");
 app.use(express.json());
 
+const cors = require("cors");
+
+const allowedOrigins = [
+  "https://client-eight-swart-47.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
