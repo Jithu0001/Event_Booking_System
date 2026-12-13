@@ -1,4 +1,4 @@
-# Event Ticket Booking System
+# Event Ticket Booking System(scroll to bottom for screenshots)
 ADMIT(Event booking system) site link: https://client-eight-swart-47.vercel.app/
 NOTE: Backend is deployed in Render free trail, so it may takes 50-60 seconds to respond for first request due to cooldown period, if it isn't woke up just go to this: https://event-booking-system-yh9t.onrender.com/
 A full-stack Event Ticket Booking System built as part of the **Incubyte TDD Assessment**. The application is designed to allow users to discover events, book tickets, manage their bookings, and cancel bookings. Administrators can manage events and increase ticket availability.
